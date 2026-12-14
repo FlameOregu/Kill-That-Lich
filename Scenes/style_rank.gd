@@ -2,7 +2,7 @@ extends Label
 var style_rank : String = "F"
 var style_points : int = 0
 var styling : bool
-var battleflair : int
+var battleflair : int #flair stat of character, makes getting style easier
 @export var style_time : ProgressBar
 @export var style_timer : Timer
 var rank_thresholds = {

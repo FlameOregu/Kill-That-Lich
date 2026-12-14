@@ -92,6 +92,5 @@ func _input(event):
 			_kickflip()
 		character.speed = character.basespeed
 
-
 func _on_style(rank) -> void:
 	stylemult = ranks[rank]

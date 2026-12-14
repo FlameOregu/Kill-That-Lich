@@ -15,6 +15,7 @@ var flair : int = 1
 var buff : int = 1
 var nrg : int = 1
 var aura : int = 1
+var toughness : int = 2
 var magics = ["res://Scenes/fireball.tscn"]
 var poses = ["res://Scenes/rest_pose.tscn"]
 var save_path = "user://klc_savefile.save"

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
-@export var basespeed = 350
-var speed : int = basespeed
+@export var basespeed = 350 #character's normal speed before affected by changes
+var speed : int = basespeed #this is the variable to change for temp speed changes
 var direction:Vector2
 var maxhealth
 var maxmana
@@ -21,7 +21,7 @@ signal hurt #currently, just sends out hurt sound signal
 
 func _enter_tree() -> void:
 	GlobalSignals.character = self
-	_on_ap_change(0)
+	_on_ap_change(0) #updates the text of the action points
 	maxhealth = GlobalSignals.maxsanity
 	maxmana = GlobalSignals.maxmana
 	currenthealth = GlobalSignals.sanity
