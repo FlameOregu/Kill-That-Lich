@@ -7,6 +7,7 @@ var maxhealth
 var maxmana
 var currentmana
 var currenthealth
+var toughness
 var base_action_points = GlobalSignals.base_action_points
 var action_points = base_action_points
 var invincible = false
@@ -26,6 +27,7 @@ func _enter_tree() -> void:
 	maxmana = GlobalSignals.maxmana
 	currenthealth = GlobalSignals.sanity
 	currentmana = GlobalSignals.mana
+	toughness - GlobalSignals.toughness
 
 func _process(_delta):
 	direction = Input.get_vector("left","right","up","down")
