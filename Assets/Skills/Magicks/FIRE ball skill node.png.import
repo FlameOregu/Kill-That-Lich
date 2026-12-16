@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgvoq8puc1i2b"
-path="res://.godot/imported/FIRE ball.png-34e2184046a7a07c37087b5389e87e8a.ctex"
+uid="uid://w7785gg32alr"
+path="res://.godot/imported/FIRE ball skill node.png-7aad4c50253ddc6aa97a8bff1a0ead75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/FIRE ball.png"
-dest_files=["res://.godot/imported/FIRE ball.png-34e2184046a7a07c37087b5389e87e8a.ctex"]
+source_file="res://Assets/Skills/Magicks/FIRE ball skill node.png"
+dest_files=["res://.godot/imported/FIRE ball skill node.png-7aad4c50253ddc6aa97a8bff1a0ead75.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

@@ -1,0 +1,654 @@
+[gd_scene format=3 uid="uid://ve8ge1oqj573"]
+
+[ext_resource type="Script" uid="uid://mnjng4uv8n8h" path="res://Scripts/game_menu_logic.gd" id="1_d6tf8"]
+[ext_resource type="Script" uid="uid://dlvunr1s5wuho" path="res://Scripts/stat_getter.gd" id="2_4mbqi"]
+[ext_resource type="FontFile" uid="uid://hxremkk185h6" path="res://Assets/Orange Kid.otf" id="3_5n1uw"]
+[ext_resource type="Script" uid="uid://cv7sp6i8fwpg1" path="res://Scripts/inventory_logic.gd" id="4_d288h"]
+[ext_resource type="PackedScene" uid="uid://bfu4cgve52yye" path="res://Scenes/clear_item.tscn" id="5_376ri"]
+[ext_resource type="Texture2D" uid="uid://cbwbuxb0t7bm0" path="res://Assets/item_border.png" id="6_wu3wr"]
+[ext_resource type="FontFile" uid="uid://cqt8m8iyjqsd8" path="res://Assets/videotype.otf" id="7_6xevr"]
+[ext_resource type="FontFile" uid="uid://cdn423ddcht34" path="res://Assets/LowresPixel-Regular.otf" id="8_hom6g"]
+[ext_resource type="Script" uid="uid://c32ol7cw755cb" path="res://Scripts/learn_skill_button.gd" id="9_4ig2s"]
+[ext_resource type="PackedScene" uid="uid://bwfpxmsjqxhvd" path="res://Scenes/kickflip_skill.tscn" id="10_d6tf8"]
+[ext_resource type="PackedScene" uid="uid://dpvwld46rc448" path="res://Scenes/fire_ball_skill.tscn" id="10_wki3a"]
+[ext_resource type="AudioStream" uid="uid://dbpe1jukvatih" path="res://Assets/SFX/beep.mp3" id="12_nbdep"]
+[ext_resource type="Script" uid="uid://ci5byiim6t38o" path="res://Scripts/button_beep.gd" id="13_71hwt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4q8tf"]
+bg_color = Color(0.1669847, 0.10489101, 0.35018027, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3xnh"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6tf8"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71axn"]
+bg_color = Color(0.206673, 0.149173, 0.0808155, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxwew"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3so38"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3cx6b"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_acvyw"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alh3a"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bf53h"]
+bg_color = Color(0, 0.17845088, 0.25731754, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8r6kd"]
+bg_color = Color(0.2946895, 0.20163614, 0.1007785, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tfod6"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rajel"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vvhu1"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dahhg"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3so38"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+
+[node name="Menu Layer" type="CanvasLayer" unique_id=1111264401]
+
+[node name="Panel Node" type="Node" parent="." unique_id=940187232 node_paths=PackedStringArray("skillpanel", "invpanel", "statspanel", "skillstab", "invtab", "statstab")]
+script = ExtResource("1_d6tf8")
+skillpanel = NodePath("../Skill Panel")
+invpanel = NodePath("../Inventory Panel")
+statspanel = NodePath("../Stats Panel")
+skillstab = NodePath("../Skills Tab")
+invtab = NodePath("../Inventory Tab")
+statstab = NodePath("../Stats Tab")
+
+[node name="Black Background" type="ColorRect" parent="." unique_id=461057953]
+anchors_preset = -1
+anchor_right = 0.664931
+anchor_bottom = 0.666667
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 383.0
+offset_bottom = 215.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Stats Panel" type="Panel" parent="." unique_id=143811600]
+offset_left = 21.0
+offset_top = 30.0
+offset_right = 1126.0
+offset_bottom = 615.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4q8tf")
+
+[node name="stats panel again" type="Panel" parent="Stats Panel" unique_id=1649613777]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 23.0
+offset_right = 356.0
+offset_bottom = 374.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x3xnh")
+
+[node name="Stat names container" type="VBoxContainer" parent="Stats Panel/stats panel again" unique_id=1904597378]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 82.0
+offset_bottom = 406.0
+
+[node name="Stat Getter Node" type="Node" parent="Stats Panel/stats panel again/Stat names container" unique_id=1217812417 node_paths=PackedStringArray("flair", "nrg", "buff", "aura", "tough")]
+script = ExtResource("2_4mbqi")
+flair = NodePath("../Style Gain")
+nrg = NodePath("../HP")
+buff = NodePath("../Magic")
+aura = NodePath("../Luck")
+tough = NodePath("../DMG Reduction")
+
+[node name="Style Gain" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=367384714]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Flair: "
+
+[node name="HP" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=245187984]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "NRG: "
+
+[node name="Magic" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=2142624803]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Buff: "
+
+[node name="Luck" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=921961905]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Aura: "
+
+[node name="DMG Reduction" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=590486875]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Tough: "
+
+[node name="Equipped Board" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=1072131305]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Board: "
+
+[node name="Equipped Armour" type="Label" parent="Stats Panel/stats panel again/Stat names container" unique_id=1802569964]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Armour: "
+
+[node name="Tricks Panel" type="Panel" parent="Stats Panel" unique_id=925899830]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 23.0
+offset_right = 1050.0
+offset_bottom = 374.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_d6tf8")
+
+[node name="Panel Title" type="Label" parent="Stats Panel/Tricks Panel" unique_id=1772242025]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 3.0
+offset_right = 191.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("3_5n1uw")
+theme_override_font_sizes/font_size = 36
+text = "Learned Trix"
+
+[node name="Trix Container" type="BoxContainer" parent="Stats Panel/Tricks Panel" unique_id=1069178957]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 53.0
+offset_right = 645.0
+offset_bottom = 336.0
+
+[node name="Trix Loader" type="Node" parent="Stats Panel/Tricks Panel/Trix Container" unique_id=528628124]
+
+[node name="Inventory Panel" type="Panel" parent="." unique_id=1250279543]
+offset_left = 21.0
+offset_top = 30.0
+offset_right = 1126.0
+offset_bottom = 615.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_71axn")
+metadata/_edit_use_anchors_ = true
+
+[node name="Inventory Container" type="GridContainer" parent="Inventory Panel" unique_id=654799214]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 536.0
+offset_bottom = 528.0
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 64
+columns = 5
+script = ExtResource("4_d288h")
+
+[node name="Item 1" parent="Inventory Panel/Inventory Container" unique_id=568851508 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 2" parent="Inventory Panel/Inventory Container" unique_id=2119100924 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 3" parent="Inventory Panel/Inventory Container" unique_id=2066642943 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 4" parent="Inventory Panel/Inventory Container" unique_id=1685803808 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 5" parent="Inventory Panel/Inventory Container" unique_id=1495567632 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 6" parent="Inventory Panel/Inventory Container" unique_id=119924615 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 7" parent="Inventory Panel/Inventory Container" unique_id=573109248 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 8" parent="Inventory Panel/Inventory Container" unique_id=1091686970 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 9" parent="Inventory Panel/Inventory Container" unique_id=1986350981 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 10" parent="Inventory Panel/Inventory Container" unique_id=1249208197 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 11" parent="Inventory Panel/Inventory Container" unique_id=814145149 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 12" parent="Inventory Panel/Inventory Container" unique_id=1455999926 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 13" parent="Inventory Panel/Inventory Container" unique_id=1696583412 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 14" parent="Inventory Panel/Inventory Container" unique_id=1624715452 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 15" parent="Inventory Panel/Inventory Container" unique_id=1244597296 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 16" parent="Inventory Panel/Inventory Container" unique_id=1700575620 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 17" parent="Inventory Panel/Inventory Container" unique_id=1027314686 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 18" parent="Inventory Panel/Inventory Container" unique_id=704739619 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 19" parent="Inventory Panel/Inventory Container" unique_id=633716163 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Item 20" parent="Inventory Panel/Inventory Container" unique_id=1505108723 instance=ExtResource("5_376ri")]
+layout_mode = 2
+icon = ExtResource("6_wu3wr")
+
+[node name="Title Panel" type="Panel" parent="Inventory Panel" unique_id=1604672769]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 15.0
+offset_right = 1026.0
+offset_bottom = 77.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wxwew")
+
+[node name="Title Text" type="Label" parent="Inventory Panel/Title Panel" unique_id=223051197]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 346.0
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Item Image" type="Panel" parent="Inventory Panel" unique_id=947540284]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 101.0
+offset_right = 1026.0
+offset_bottom = 256.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_3so38")
+
+[node name="Text Panel" type="Panel" parent="Inventory Panel" unique_id=991561626]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 284.0
+offset_right = 1026.0
+offset_bottom = 515.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3cx6b")
+
+[node name="Text" type="Label" parent="Inventory Panel/Text Panel" unique_id=1985114258]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 344.0
+offset_bottom = 222.0
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Equip Button" type="Button" parent="Inventory Panel" unique_id=459930021]
+layout_mode = 0
+offset_left = 676.0
+offset_top = 528.0
+offset_right = 832.0
+offset_bottom = 567.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../Toss Button")
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_acvyw")
+text = "Equip"
+
+[node name="Toss Button" type="Button" parent="Inventory Panel" unique_id=261840611]
+layout_mode = 0
+offset_left = 856.0
+offset_top = 528.0
+offset_right = 1012.0
+offset_bottom = 576.0
+focus_neighbor_left = NodePath("../Equip Button")
+focus_neighbor_right = NodePath(".")
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_alh3a")
+text = "Toss"
+
+[node name="Skill Panel" type="Panel" parent="." unique_id=1058912575]
+offset_left = 21.0
+offset_top = 30.0
+offset_right = 1126.0
+offset_bottom = 615.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bf53h")
+metadata/_edit_use_anchors_ = true
+
+[node name="Node Desc Panel" type="Panel" parent="Skill Panel" unique_id=97107537]
+layout_mode = 0
+offset_left = 793.0
+offset_top = 59.0
+offset_right = 1076.0
+offset_bottom = 455.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8r6kd")
+
+[node name="Title Panel" type="Panel" parent="Skill Panel/Node Desc Panel" unique_id=923638760]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 262.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tfod6")
+
+[node name="Title Text" type="Label" parent="Skill Panel/Node Desc Panel/Title Panel" unique_id=131008747]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 235.0
+offset_bottom = 61.0
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 32
+text = "Title Text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description Panel" type="Panel" parent="Skill Panel/Node Desc Panel" unique_id=284528695]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 89.0
+offset_right = 262.0
+offset_bottom = 296.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rajel")
+
+[node name="Description Text" type="Label" parent="Skill Panel/Node Desc Panel/Description Panel" unique_id=818474365]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 232.0
+offset_bottom = 200.0
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+
+[node name="Learn" type="Button" parent="Skill Panel/Node Desc Panel" unique_id=11558170 node_paths=PackedStringArray("buttonbeep")]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 310.0
+offset_right = 244.0
+offset_bottom = 370.0
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_vvhu1")
+text = "Learn"
+script = ExtResource("9_4ig2s")
+buttonbeep = NodePath("../../../Button Beep")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Skill Panel" unique_id=752576480]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 493.0
+offset_right = 728.0
+offset_bottom = 564.0
+theme_override_constants/separation = 32
+
+[node name="Skateboard Tricks" type="Label" parent="Skill Panel/HBoxContainer" unique_id=1162463442]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 32
+text = "Skate Trix"
+
+[node name="Magicks" type="Label" parent="Skill Panel/HBoxContainer" unique_id=672617658]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 32
+text = "Magicks"
+
+[node name="Poses" type="Label" parent="Skill Panel/HBoxContainer" unique_id=685737746]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 32
+text = "Poses"
+
+[node name="Traits" type="Label" parent="Skill Panel/HBoxContainer" unique_id=865902682]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_hom6g")
+theme_override_font_sizes/font_size = 32
+text = "Traits"
+
+[node name="Skate Trix Nodes" type="HBoxContainer" parent="Skill Panel" unique_id=997685638]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 426.0
+offset_right = 157.0
+offset_bottom = 490.0
+
+[node name="Kickflip Skill" parent="Skill Panel/Skate Trix Nodes" unique_id=1756624578 instance=ExtResource("10_d6tf8")]
+layout_mode = 2
+
+[node name="Magicks Nodes" type="HBoxContainer" parent="Skill Panel" unique_id=1574918060]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 426.0
+offset_right = 327.0
+offset_bottom = 490.0
+
+[node name="Fire Ball Skill" parent="Skill Panel/Magicks Nodes" unique_id=1767021989 instance=ExtResource("10_wki3a")]
+layout_mode = 2
+
+[node name="Stats Tab" type="Panel" parent="." unique_id=842110146]
+anchors_preset = -1
+anchor_left = 1.8541663
+anchor_top = -0.6666667
+anchor_right = 1.8819441
+anchor_bottom = -0.66049385
+offset_left = -1826.9995
+offset_top = 444.0
+offset_right = -1714.9995
+offset_bottom = 458.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dahhg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Stats Label" type="Label" parent="Stats Tab" unique_id=1584904117]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.648
+anchor_right = 0.5
+anchor_bottom = 0.648
+offset_left = -68.0
+offset_top = -10.96
+offset_right = 69.0
+offset_bottom = 9.04
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 16
+text = "Stats"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skills Tab" type="Panel" parent="." unique_id=1173284968]
+anchors_preset = -1
+anchor_top = -0.00617284
+anchor_right = 0.0277778
+offset_left = 21.0
+offset_top = 16.0
+offset_right = 133.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dahhg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Skills Label" type="Label" parent="Skills Tab" unique_id=1663114289]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.648
+anchor_right = 0.5
+anchor_bottom = 0.648
+offset_left = -68.0
+offset_top = -10.96
+offset_right = 69.0
+offset_bottom = 9.04
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 16
+text = "Skills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Inventory Tab" type="Panel" parent="." unique_id=751773939]
+anchors_preset = -1
+anchor_top = -0.0154321
+anchor_right = 0.0355903
+offset_left = 165.0
+offset_top = 22.0
+offset_right = 267.99997
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3so38")
+metadata/_edit_use_anchors_ = true
+
+[node name="Inventory Label" type="Label" parent="Inventory Tab" unique_id=456377527]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -8.0
+offset_right = 68.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_6xevr")
+theme_override_font_sizes/font_size = 16
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="controls text" type="Label" parent="." unique_id=493964502]
+offset_left = 774.0
+offset_top = 5.0
+offset_right = 1086.0
+offset_bottom = 28.0
+text = "Press X to quit menu, Tab to switch Tabs"
+
+[node name="Button Beep" type="AudioStreamPlayer2D" parent="." unique_id=1928899759]
+stream = ExtResource("12_nbdep")
+volume_db = -15.708
+script = ExtResource("13_71hwt")
+
+[connection signal="visibility_changed" from="." to="Panel Node" method="_on_menu_layer_visibility_changed"]
+[connection signal="skillshow" from="Panel Node" to="Skill Panel/Node Desc Panel/Learn" method="_on_panel_node_skillshow"]
+[connection signal="statshow" from="Panel Node" to="Stats Panel/stats panel again/Stat names container/Stat Getter Node" method="_on_stat_show"]
+[connection signal="button_down" from="Inventory Panel/Inventory Container/Item 1" to="Inventory Panel/Inventory Container/Item 1" method="_on_button_down"]
+[connection signal="button_down" from="Skill Panel/Node Desc Panel/Learn" to="Skill Panel/Node Desc Panel/Learn" method="_on_button_down"]
+[connection signal="cando" from="Skill Panel/Node Desc Panel/Learn" to="Button Beep" method="_cando"]
+[connection signal="cant" from="Skill Panel/Node Desc Panel/Learn" to="Button Beep" method="_cantdo"]
+[connection signal="focus_entered" from="Skill Panel/Node Desc Panel/Learn" to="Skill Panel/Node Desc Panel/Learn" method="_on_focus_entered"]
+[connection signal="button_down" from="Skill Panel/Skate Trix Nodes/Kickflip Skill" to="Skill Panel/Skate Trix Nodes/Kickflip Skill" method="_on_button_down"]
+[connection signal="focus_entered" from="Skill Panel/Skate Trix Nodes/Kickflip Skill" to="Skill Panel/Skate Trix Nodes/Kickflip Skill" method="_on_focus_entered"]
+[connection signal="focus_entered" from="Skill Panel/Magicks Nodes/Fire Ball Skill" to="Button Beep" method="_beep"]

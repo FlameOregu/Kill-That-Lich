@@ -27,11 +27,11 @@
 [ext_resource type="Script" uid="uid://dbawmeldrqkl4" path="res://Scripts/test_enemy.gd" id="17_nn4bo"]
 [ext_resource type="FontFile" uid="uid://cdn423ddcht34" path="res://Assets/LowresPixel-Regular.otf" id="17_xy0dg"]
 [ext_resource type="Texture2D" uid="uid://ckeramfi6jxlj" path="res://Assets/buttons/fight_button_hover.png" id="18_xy0dg"]
-[ext_resource type="Script" uid="uid://c5opln2s30ke5" path="res://Scenes/style_rank.gd" id="19_0ia2v"]
+[ext_resource type="Script" uid="uid://c5opln2s30ke5" path="res://Scripts/style_rank.gd" id="19_0ia2v"]
 [ext_resource type="Script" uid="uid://bket61yxb8kml" path="res://Scripts/magic_button.gd" id="19_fm0w4"]
 [ext_resource type="Script" uid="uid://buqyqcccyonmt" path="res://Scripts/battlecharacter.gd" id="20_ksqd2"]
 [ext_resource type="Texture2D" uid="uid://davugow0cqka" path="res://Assets/buttons/magic_button_normal.png" id="20_oskno"]
-[ext_resource type="Script" uid="uid://ccna833tb4gsw" path="res://Scenes/style_points.gd" id="20_tkpxd"]
+[ext_resource type="Script" uid="uid://ccna833tb4gsw" path="res://Scripts/style_points.gd" id="20_tkpxd"]
 [ext_resource type="Texture2D" uid="uid://b125ro5cnqisa" path="res://Assets/buttons/magic_button_hover.png" id="21_nd4jk"]
 [ext_resource type="Texture2D" uid="uid://5wxftlvm7ib3" path="res://Assets/buttons/pose_button_normal.png" id="23_ar6iy"]
 [ext_resource type="Script" uid="uid://68i5u6q3lv65" path="res://Scripts/pose_button.gd" id="24_os4x4"]
@@ -211,9 +211,10 @@ battlecharacter = NodePath("../../Fight Layer/Character")
 script = ExtResource("7_iin7j")
 
 [node name="Fight Background" type="TextureRect" parent="Fight Layer" unique_id=184388735]
-offset_left = 1.0000029
-offset_right = 1153.0
-offset_bottom = 648.0
+offset_left = -2.0000002
+offset_top = -1.0000001
+offset_right = 1152.9468
+offset_bottom = 650.28503
 scale = Vector2(1.01807, 0.998027)
 texture = ExtResource("12_x5p3t")
 

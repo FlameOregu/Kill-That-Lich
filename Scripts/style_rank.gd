@@ -5,7 +5,7 @@ var styling : bool
 var battleflair : int #flair stat of character, makes getting style easier
 @export var style_time : ProgressBar
 @export var style_timer : Timer
-var rank_thresholds = {
+var rank_thresholds = { #minimum to meet for each rank
 	"F": 50,
 	"E": 150,
 	"D": 450,
@@ -19,16 +19,15 @@ signal style_pts #style points label
 
 func _ready():
 	battleflair = GlobalSignals.flair
-	battleflair = snapped(battleflair, 5)
+	battleflair = snapped(battleflair, 5) #battleflair is a multiple of 5 to increase the curve for the style calculation less linearly
 	if battleflair > GlobalSignals.flair: #rounds down to closest 5 below itself
 		battleflair -= 5
-	print(battleflair)
 
 func _on_attack(damage) -> void:
 	styling = true
-	style_points += damage + (GlobalSignals.flair * (15 + battleflair)) #later, change it so global signals sets a battlestat and changes it according to thresholds e.g at 5 it's 20 per instead of 15
-	if style_points >= rank_thresholds[style_rank]:
-		for rank in rank_thresholds:
+	style_points += damage + (GlobalSignals.flair * (15 + battleflair)) #e.g 10 + (1 * (15 + 0)) = 25 for damage of 10 and flair stat of 1, 70 at flair 4, 110 at flair of 5
+	if style_points >= rank_thresholds[style_rank]: #if the style points meet the req of moving to the next rank
+		for rank in rank_thresholds: #finds which rank is the next one
 			if style_points >= rank_thresholds[rank]:
 				style_rank = rank
 			else:
@@ -42,7 +41,7 @@ func _process(_delta: float) -> void:
 	if styling == true:
 		style_time.value = style_timer.time_left
 
-func _on_style_timer_timeout() -> void:
+func _on_style_timer_timeout() -> void: #when the time runs out to keep the style up
 	if style_rank == "F":
 		style_points = 0
 		styling = false

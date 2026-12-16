@@ -19,13 +19,10 @@ func _on_button_down() -> void:
 func _on_focus_entered() -> void:
 	titlelabel.text = title
 	desclabel.text = desc
-	if skilldir in GlobalSignals.magics:
+	if skilldir in GlobalSignals.learned_magics:
 		learnbutton.text = "Learned"
 	else:
 		learnbutton.text = "Learn"
 		learnbutton.skilldir = skilldir
 		learnbutton.skillcost = cost
 		learnbutton.skilltype = skilltype
-
-func _on_panel_node_skillshow() -> void:
-	self.grab_focus()

@@ -6,8 +6,11 @@ extends Node
 @export var invtab : Control
 @export var statstab : Control
 signal skillshow
+signal statshow
 var inmenu = false
-signal closemenu
+
+func _ready():
+	GlobalSignals.openmenu.connect(_openmenu)
 
 func _showskills():
 	skillshow.emit()
@@ -27,6 +30,7 @@ func _showinv():
 	skillstab.position = Vector2(21, 12)
 
 func _showstats():
+	statshow.emit()
 	statspanel.show()
 	invpanel.hide()
 	statstab.size = Vector2(144,26)
@@ -49,7 +53,8 @@ func _input(event):
 				$"../Inventory Panel/Inventory Container".get_child(0).release_focus()
 			elif statspanel.visible:
 				_showskills()
-				
 		elif Input.is_action_just_pressed("cancel"):
 			inmenu = false
-			closemenu.emit()
+			_showstats()
+			_showskills()
+			GlobalSignals.closemenu.emit()

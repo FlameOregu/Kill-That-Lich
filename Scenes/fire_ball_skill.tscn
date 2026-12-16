@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dpvwld46rc448"]
+
+[ext_resource type="Texture2D" uid="uid://w7785gg32alr" path="res://Assets/Skills/Magicks/FIRE ball skill node.png" id="1_c10st"]
+[ext_resource type="Script" uid="uid://c4qhowi73r7oc" path="res://Scripts/fire_ball_skill_node.gd" id="2_sq740"]
+
+[node name="Fire Ball Skill" type="Button" unique_id=1767021989]
+custom_minimum_size = Vector2(64, 64)
+icon = ExtResource("1_c10st")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_sq740")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]

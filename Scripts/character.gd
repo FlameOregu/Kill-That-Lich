@@ -9,7 +9,6 @@ var distnpcs : Array
 var closestnpc : Node2D
 var lastnpc : Node2D
 signal on_character_moving(is_moving:bool)
-signal openmenu
 
 func _ready():
 	DialogueManager.dialogue_ended.connect(_on_dialogue_end)
@@ -17,6 +16,7 @@ func _ready():
 		position = GlobalSignals.char_pos
 		GlobalSignals.continued = false
 		GlobalSignals.battle = false
+	GlobalSignals.closemenu.connect(_closemenu)
 
 func _process(_delta):
 	direction = Input.get_vector("left","right","up","down") 
@@ -73,7 +73,7 @@ func _openmenu():
 	speed = 0
 	$"..".hide()
 	$"../Menu Layer".show()
-	openmenu.emit()
+	GlobalSignals.openmenu.emit()
 
 func _closemenu() -> void:
 	inmenu = false

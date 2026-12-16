@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bwfpxmsjqxhvd"]
+
+[ext_resource type="Texture2D" uid="uid://dlw5llnekdyoc" path="res://Assets/Skills/Skate Trix/kickflip.png" id="1_1rtfi"]
+[ext_resource type="Script" uid="uid://bh3jeg6pojr0g" path="res://Scripts/kickflip_skill.gd" id="2_fggs3"]
+
+[node name="Kickflip Skill" type="Button" unique_id=1756624578]
+custom_minimum_size = Vector2(64, 64)
+icon = ExtResource("1_1rtfi")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_fggs3")
