@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bt2evi0uika5b" path="res://Scripts/start_button.gd" id="2_v4pkt"]
 [ext_resource type="Script" uid="uid://d3ijslh0sfy3w" path="res://Scripts/continue_button.gd" id="3_5326e"]
 [ext_resource type="Script" uid="uid://ije1a2y7rf6a" path="res://Scripts/quit_button.gd" id="3_lah54"]
-[ext_resource type="AudioStream" uid="uid://b3s8bqdm5oqbf" path="res://Assets/SFX/beep.mp3" id="6_5326e"]
+[ext_resource type="AudioStream" uid="uid://dbpe1jukvatih" path="res://Assets/SFX/beep.mp3" id="6_5326e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l2o7r"]
 bg_color = Color(0, 0, 0, 1)

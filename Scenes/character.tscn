@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://ch7py5sawf6io"]
+[gd_scene format=3 uid="uid://ch7py5sawf6io"]
 
 [ext_resource type="Texture2D" uid="uid://bintrhqcs0vht" path="res://Assets/Character Sprite.png" id="1_bjknd"]
 [ext_resource type="Script" uid="uid://b6inqyvq6x40g" path="res://Scripts/character.gd" id="1_pmi7q"]
@@ -153,7 +153,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mjpcm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 10.0
 }]
@@ -164,24 +164,24 @@ size = Vector2(15.8236, 14.4748)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_63s4t"]
 size = Vector2(37, 37)
 
-[node name="Character" type="CharacterBody2D"]
+[node name="Character" type="CharacterBody2D" unique_id=2078361497]
 script = ExtResource("1_pmi7q")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=809758350]
 sprite_frames = SubResource("SpriteFrames_eordu")
 animation = &"Idle"
 autoplay = "Idle"
 frame_progress = 0.404075
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467980683]
 position = Vector2(-2.3579e-07, 8.55331)
 shape = SubResource("RectangleShape2D_7sq6t")
 
-[node name="InteractionRadius" type="Area2D" parent="."]
+[node name="InteractionRadius" type="Area2D" parent="." unique_id=427583434]
 collision_layer = 2
 collision_mask = 36
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRadius"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRadius" unique_id=995923523]
 position = Vector2(0.5, 1.5)
 shape = SubResource("RectangleShape2D_63s4t")
