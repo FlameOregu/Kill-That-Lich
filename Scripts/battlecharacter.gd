@@ -27,7 +27,7 @@ func _enter_tree() -> void:
 	maxmana = GlobalSignals.maxmana
 	currenthealth = GlobalSignals.sanity
 	currentmana = GlobalSignals.mana
-	toughness - GlobalSignals.toughness
+	toughness = GlobalSignals.toughness
 
 func _process(_delta):
 	direction = Input.get_vector("left","right","up","down")
