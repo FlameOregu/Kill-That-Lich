@@ -9,9 +9,10 @@
 [ext_resource type="FontFile" uid="uid://cqt8m8iyjqsd8" path="res://Assets/videotype.otf" id="7_6xevr"]
 [ext_resource type="FontFile" uid="uid://cdn423ddcht34" path="res://Assets/LowresPixel-Regular.otf" id="8_hom6g"]
 [ext_resource type="Script" uid="uid://c32ol7cw755cb" path="res://Scripts/learn_skill_button.gd" id="9_4ig2s"]
+[ext_resource type="Script" uid="uid://da615g2gk7787" path="res://Scenes/skate_trix_container.gd" id="10_4mbqi"]
 [ext_resource type="PackedScene" uid="uid://bwfpxmsjqxhvd" path="res://Scenes/kickflip_skill.tscn" id="10_d6tf8"]
 [ext_resource type="PackedScene" uid="uid://dpvwld46rc448" path="res://Scenes/fire_ball_skill.tscn" id="10_wki3a"]
-[ext_resource type="AudioStream" uid="uid://dbpe1jukvatih" path="res://Assets/SFX/beep.mp3" id="12_nbdep"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/beep.mp3" id="12_nbdep"]
 [ext_resource type="Script" uid="uid://ci5byiim6t38o" path="res://Scripts/button_beep.gd" id="13_71hwt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4q8tf"]
@@ -106,6 +107,14 @@ border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d288h"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.36371872, 0.77090365, 0.29908365, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dahhg"]
 bg_color = Color(0, 0, 0, 1)
@@ -473,6 +482,7 @@ offset_bottom = 370.0
 theme_override_fonts/font = ExtResource("8_hom6g")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_vvhu1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_d288h")
 text = "Learn"
 script = ExtResource("9_4ig2s")
 buttonbeep = NodePath("../../../Button Beep")
@@ -523,6 +533,7 @@ offset_left = 93.0
 offset_top = 426.0
 offset_right = 157.0
 offset_bottom = 490.0
+script = ExtResource("10_4mbqi")
 
 [node name="Kickflip Skill" parent="Skill Panel/Skate Trix Nodes" unique_id=1756624578 instance=ExtResource("10_d6tf8")]
 layout_mode = 2
@@ -638,17 +649,16 @@ text = "Press X to quit menu, Tab to switch Tabs"
 
 [node name="Button Beep" type="AudioStreamPlayer2D" parent="." unique_id=1928899759]
 stream = ExtResource("12_nbdep")
-volume_db = -15.708
 script = ExtResource("13_71hwt")
 
 [connection signal="visibility_changed" from="." to="Panel Node" method="_on_menu_layer_visibility_changed"]
 [connection signal="skillshow" from="Panel Node" to="Skill Panel/Node Desc Panel/Learn" method="_on_panel_node_skillshow"]
+[connection signal="skillshow" from="Panel Node" to="Skill Panel/Skate Trix Nodes" method="_on_panel_node_skillshow"]
 [connection signal="statshow" from="Panel Node" to="Stats Panel/stats panel again/Stat names container/Stat Getter Node" method="_on_stat_show"]
 [connection signal="button_down" from="Inventory Panel/Inventory Container/Item 1" to="Inventory Panel/Inventory Container/Item 1" method="_on_button_down"]
+[connection signal="beep" from="Skill Panel/Node Desc Panel/Learn" to="Button Beep" method="_beep"]
 [connection signal="button_down" from="Skill Panel/Node Desc Panel/Learn" to="Skill Panel/Node Desc Panel/Learn" method="_on_button_down"]
 [connection signal="cando" from="Skill Panel/Node Desc Panel/Learn" to="Button Beep" method="_cando"]
 [connection signal="cant" from="Skill Panel/Node Desc Panel/Learn" to="Button Beep" method="_cantdo"]
 [connection signal="focus_entered" from="Skill Panel/Node Desc Panel/Learn" to="Skill Panel/Node Desc Panel/Learn" method="_on_focus_entered"]
-[connection signal="button_down" from="Skill Panel/Skate Trix Nodes/Kickflip Skill" to="Skill Panel/Skate Trix Nodes/Kickflip Skill" method="_on_button_down"]
-[connection signal="focus_entered" from="Skill Panel/Skate Trix Nodes/Kickflip Skill" to="Skill Panel/Skate Trix Nodes/Kickflip Skill" method="_on_focus_entered"]
 [connection signal="focus_entered" from="Skill Panel/Magicks Nodes/Fire Ball Skill" to="Button Beep" method="_beep"]

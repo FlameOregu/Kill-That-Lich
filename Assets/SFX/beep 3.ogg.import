@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cmsi20hqlbena"
+path="res://.godot/imported/beep 3.ogg-10f80ee16db58a3b0995063c85963b2a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/SFX/beep 3.ogg"
+dest_files=["res://.godot/imported/beep 3.ogg-10f80ee16db58a3b0995063c85963b2a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

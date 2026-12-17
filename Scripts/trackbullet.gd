@@ -1,14 +1,15 @@
 extends Node2D
 var target_pos : Vector2
 var target: Vector2
-var speed: float = 300
 var duration = 20
+@export var speed : float #300 = Medium/slow
+@export var toughness : int
 var locked_on  = false
 
 func _process(delta):
 	if target == Vector2.ZERO:
 		return
-		
+	
 	self.visible = true
 	if locked_on == false:
 		target_pos = (target - global_position).normalized()
