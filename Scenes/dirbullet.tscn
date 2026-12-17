@@ -9,6 +9,8 @@ size = Vector2(32.093384, 12.290228)
 [node name="Bullet" type="Node2D" unique_id=1303802150]
 scale = Vector2(2.01738, 1.79004)
 script = ExtResource("1_ue2ct")
+speed = 0.6
+toughness = 1
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1643009802]
 collision_layer = 8

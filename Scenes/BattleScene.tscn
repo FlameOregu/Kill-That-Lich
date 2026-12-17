@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://ctas64esiwfao" path="res://Scripts/action_code.gd" id="12_aip7a"]
 [ext_resource type="Texture2D" uid="uid://d8do1pkju856" path="res://Assets/fight background.png" id="12_x5p3t"]
 [ext_resource type="Script" uid="uid://bno8h7l7p70u5" path="res://Scripts/fightbutton.gd" id="13_0avxp"]
-[ext_resource type="Script" uid="uid://7llglxjjrg2x" path="res://Scripts/yes.gd" id="13_i7srl"]
+[ext_resource type="Script" uid="uid://7llglxjjrg2x" path="res://Scripts/yes_button.gd" id="13_i7srl"]
 [ext_resource type="Script" uid="uid://cgeiahtk8b72l" path="res://Scripts/enemy_hp_bar.gd" id="13_pwb48"]
 [ext_resource type="Script" uid="uid://doh6dhr3w3k2v" path="res://Scripts/player_sfx.gd" id="15_ar6iy"]
 [ext_resource type="Resource" uid="uid://ccmydu1c57ims" path="res://Dialogue/battle_test.dialogue" id="16_kf0x2"]
@@ -267,7 +267,6 @@ position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_pwb48")
 
 [node name="Player SFX" type="AudioStreamPlayer2D" parent="Fight Layer/Character" unique_id=693535044]
-volume_db = -0.517
 script = ExtResource("15_ar6iy")
 
 [node name="parryingtxt" type="Label" parent="Fight Layer/Character" unique_id=499580677]
@@ -455,7 +454,6 @@ script = ExtResource("25_os4x4")
 
 [node name="Button Beep" type="AudioStreamPlayer2D" parent="." unique_id=1492015297]
 position = Vector2(80, 514)
-volume_db = -15.263
 script = ExtResource("29_nd4jk")
 
 [node name="Enemy Image" type="TextureRect" parent="." unique_id=1120566900]

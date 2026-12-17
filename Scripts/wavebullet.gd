@@ -1,4 +1,5 @@
 extends Node2D
+@export var toughness : int
 var speed = 120
 var angle = 180
 var wave_speed_mult = 1.0
@@ -14,7 +15,7 @@ func _ready():
 	bullet_position = position
 	velocity = Vector2(speed, 0).rotated(deg_to_rad(angle))
 
-func _process(delta):
+func _process(delta): #dont touch any of this, the math is too complex to understand again for me
 	visible = true
 	time_flying += delta
 	bullet_position += velocity * delta

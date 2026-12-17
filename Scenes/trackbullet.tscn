@@ -8,16 +8,18 @@ size = Vector2(34.099228, 13.5)
 
 [node name="Bullet" type="Node2D" unique_id=659144280]
 script = ExtResource("1_hx1j4")
+speed = 300.0
+toughness = 1
 
-[node name="hitbox" type="Area2D" parent="." unique_id=1495296790]
-collision_layer = 8
-collision_mask = 2
-
-[node name="boolet sprite" type="Sprite2D" parent="hitbox" unique_id=204189207]
+[node name="boolet sprite" type="Sprite2D" parent="." unique_id=204189207]
 position = Vector2(18, 8.375002)
 scale = Vector2(1.26, 1)
 texture = ExtResource("2_1mcmg")
 flip_h = true
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1495296790]
+collision_layer = 8
+collision_mask = 2
 
 [node name="hitbox collision" type="CollisionShape2D" parent="hitbox" unique_id=1492388645]
 position = Vector2(21, 8.25)

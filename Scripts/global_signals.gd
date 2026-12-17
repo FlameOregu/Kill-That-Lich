@@ -18,7 +18,7 @@ var buff : int = 1
 var nrg : int = 1
 var aura : int = 1
 var toughness : int = 2
-var learned_magics = ["res://Scenes/fireball.tscn"]
+var learned_magics = []
 var equipped_magics = ["res://Scenes/fireball.tscn"]
 var learned_poses = ["res://Scenes/rest_pose.tscn"]
 var equipped_poses = ["res://Scenes/rest_pose.tscn"]
@@ -28,7 +28,7 @@ var inventory = ["crap skateboard"]
 var enemy : Node = null
 var character : Node = null
 var learned_skate_trix = ["Ollie"]
-var equipped_skate_trix = ["Ollie"]
+var equipped_skate_trix = ["Ollie", "Kickflip"]
 func _ready():
 	self.connect("battlestats", Callable(self, "_setstats"))
 

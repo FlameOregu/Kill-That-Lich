@@ -8,6 +8,8 @@ var attacknum = 1
 var enemy : Node
 var BulletSpawner : Node
 var BulletSFX : Node
+var shot_sfx : AudioStream = preload("res://Assets/SFX/hopefully finished shot.mp3")
+var big_shot_sfx : AudioStream = preload("res://Assets/SFX/big shot 2.mp3")
 signal endattack
 
 func _ready():
@@ -76,7 +78,7 @@ func _trackshoot():
 	var trackbullet = trackbullet_scene.instantiate()
 	self.add_child(trackbullet)
 	trackbullet.global_position = BulletSpawner.global_position
-	BulletSFX.stream = preload("res://Assets/SFX/hopefully finished shot.mp3")
+	BulletSFX.stream = shot_sfx
 	BulletSFX.play()
 
 func _dirshoot(shootheight) -> void:
@@ -89,7 +91,7 @@ func _dirshoot(shootheight) -> void:
 	elif shootheight == 3:
 		dirbullet.global_position = (BulletSpawner.global_position) + Vector2(300, 200) #bottom
 	bultarg = dirbullet.global_position + Vector2(-600,0)
-	BulletSFX.stream = preload("res://Assets/SFX/big shot.mp3")
+	BulletSFX.stream = big_shot_sfx
 	BulletSFX.play()
 	GlobalSignals.emit_signal("dirbullet_targ", bultarg)
 

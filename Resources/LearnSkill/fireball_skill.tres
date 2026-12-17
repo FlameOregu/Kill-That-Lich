@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LearnSkill" format=3 uid="uid://c6t467q34dve8"]
+
+[ext_resource type="Script" uid="uid://b4bi5latvhg77" path="res://Resources/LearnSkill/learnskill_resource.gd" id="1_8g2jl"]
+
+[resource]
+script = ExtResource("1_8g2jl")
+title = "Fireball"
+desc = "Fireball (50 MP) - Shoot a ball of magical fire using your magical essence to magically deal 125 base magic damage."
+skilldir = "uid://l74qss53swqm"
+skilltype = "Magicks"
+cost = 1
+metadata/_custom_type_script = "uid://b4bi5latvhg77"
