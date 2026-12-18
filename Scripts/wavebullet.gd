@@ -8,6 +8,7 @@ var wave_length_seconds = 2.0
 var velocity: Vector2 
 var bullet_position: Vector2 
 var time_flying = 0
+var toughness : int = 1 
 var duration = 5
 
 func _ready():
