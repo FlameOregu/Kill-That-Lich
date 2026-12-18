@@ -7,7 +7,8 @@ var maxhealth
 var maxmana
 var currentmana
 var currenthealth
-var toughness
+var toughness : int
+var toughnessMult : int
 var base_action_points = GlobalSignals.base_action_points
 var action_points = base_action_points
 var invincible = false
@@ -46,8 +47,28 @@ func _on_hurtbox_area_entered(area):
 		$Parrying.parrycd = false
 		parry.emit()
 	if area.name == "hitbox" and invincible == false:
+		var bulletToughness = _request_toughness(area.get_parent())
+		toughnessMult = _toughness_calc(bulletToughness)
 		_gethurt()
 
+func _request_toughness(bullet:Node2D) -> int:
+	var bulletToughness = bullet.toughness
+	return bulletToughness
+		
+func _toughness_calc(bulletToughness:int) -> int:
+	var toughnessDifference: float = toughness - bulletToughness
+	var toughnessMultiplier
+	if toughnessDifference >= 0:
+		toughnessMultiplier = toughnessDifference * 2
+		toughnessMultiplier = floorf(toughnessMultiplier) as int
+	else:
+		toughnessDifference *= -1 
+		toughnessMultiplier = toughnessDifference / 2
+		toughnessMultiplier = 1 / toughnessMultiplier
+		toughnessMultiplier = floorf(toughnessMultiplier) as int
+	print("toughnessMult: ",toughnessMultiplier)
+	return toughnessMultiplier
+	
 func _gethurt():
 	_on_healthchange(10)
 	if currenthealth <= 0:
@@ -59,7 +80,9 @@ func _gethurt():
 		await get_tree().create_timer(0.55).timeout
 		invincible = false
 		$"Character Sprite".self_modulate.a = 255
+	
 
+	
 func _on_endfight() -> void:
 	action_points = base_action_points
 	_on_ap_change(0)
