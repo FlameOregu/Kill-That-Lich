@@ -5,5 +5,5 @@ func _on_character_health_changed():
 	value = battlecharacter.currenthealth
 
 func _ready():
-	value = GlobalSignals.sanity
-	max_value = GlobalSignals.maxsanity
+	value = GlobalStats.stats.sanity
+	max_value = GlobalStats.stats.maxsanity

@@ -2,7 +2,7 @@ extends Node2D
 var target_pos : Vector2
 var target : Vector2
 @export var speed : float #0.6 is medium/fast
-@export var toughness : int
+@export var toughness : int = 1
 var duration = 20
 var locked_on = false
 

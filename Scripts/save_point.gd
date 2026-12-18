@@ -21,5 +21,5 @@ func _on_start_dialogue() -> void:
 	DialogueManager.show_dialogue_balloon(dialogue_resource, dialogue_start, [self])
 
 func _save():
-	GlobalSignals.char_pos = character.position
-	GlobalSignals._save()
+	GlobalStats.stats.char_pos = character.position
+	GlobalStats._save_stats()

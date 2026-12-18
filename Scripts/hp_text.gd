@@ -4,8 +4,8 @@ var currenthealth : int
 var maxhealth : int
 
 func _ready():
-	maxhealth = GlobalSignals.maxsanity
-	currenthealth = GlobalSignals.sanity
+	maxhealth = GlobalStats.stats.maxsanity
+	currenthealth = GlobalStats.stats.sanity
 	self.text = str("Sanity: ", str(currenthealth) + "/" + str(maxhealth))
 
 func _on_character_health_changed():

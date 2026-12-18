@@ -25,11 +25,11 @@ func _on_button_down() -> void:
 func _on_focus_entered() -> void:
 	titlelabel.text = title
 	desclabel.text = desc
-	if skilltype == "Skate Trix" and title in GlobalSignals.learned_skate_trix: #in case a skate trick is named the same as a pose or magic
+	if skilltype == "Skate Trix" and title in GlobalStats.stats.learned_skate_trix: #in case a skate trick is named the same as a pose or magic
 			learnbutton.text = "Learned"
-	elif skilltype == "Magicks" and skilldir in GlobalSignals.learned_magics: #same as line 25
+	elif skilltype == "Magicks" and skilldir in GlobalStats.stats.learned_magics: #same as line 25
 			learnbutton.text = "Learned"
-	elif skilltype == "Poses" and skilldir in GlobalSignals.learned_poses: #same as line 25
+	elif skilltype == "Poses" and skilldir in GlobalStats.stats.learned_poses: #same as line 25
 		learnbutton.text = "Learned"
 	else: #if the skill isn't learned yet, display info
 		learnbutton.text = "Learn"

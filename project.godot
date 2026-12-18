@@ -23,6 +23,7 @@ GlobalSignals="*res://Scripts/global_signals.gd"
 Equipment="*res://Scripts/equipment.gd"
 DialogueManager="*uid://c3rodes2l3gxb"
 SkateTrixDict="*uid://drl8fvoq5nrm8"
+GlobalStats="*uid://c1b42uky61jnf"
 
 [display]
 

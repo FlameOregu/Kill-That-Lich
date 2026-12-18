@@ -34,7 +34,7 @@ signal combo(combo: String) #sends combo text, and plays combo sound
 
 func _ready():
 	character = GlobalSignals.character
-	for trick in GlobalSignals.equipped_skate_trix:
+	for trick in GlobalStats.stats.equipped_skate_trix:
 		valid_trix.append(SkateTrixDict.skate_trix_data.get(trick))
 
 func _combostart():

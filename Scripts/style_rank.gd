@@ -18,14 +18,14 @@ signal style #updates the attack node style for the damage mult
 signal style_pts #style points label
 
 func _ready():
-	battleflair = GlobalSignals.flair
+	battleflair = GlobalStats.stats.flair
 	battleflair = snapped(battleflair, 5) #battleflair is a multiple of 5 to increase the curve for the style calculation less linearly
-	if battleflair > GlobalSignals.flair: #rounds down to closest 5 below itself
+	if battleflair > GlobalStats.stats.flair: #rounds down to closest 5 below itself
 		battleflair -= 5
 
 func _on_attack(damage) -> void:
 	styling = true
-	style_points += damage + (GlobalSignals.flair * (15 + battleflair)) #e.g 10 + (1 * (15 + 0)) = 25 for damage of 10 and flair stat of 1, 70 at flair 4, 110 at flair of 5
+	style_points += damage + (GlobalStats.stats.flair * (15 + battleflair)) #e.g 10 + (1 * (15 + 0)) = 25 for damage of 10 and flair stat of 1, 70 at flair 4, 110 at flair of 5
 	if style_points >= rank_thresholds[style_rank]: #if the style points meet the req of moving to the next rank
 		for rank in rank_thresholds: #finds which rank is the next one
 			if style_points >= rank_thresholds[rank]:

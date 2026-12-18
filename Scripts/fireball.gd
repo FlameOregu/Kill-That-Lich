@@ -13,6 +13,6 @@ func _ready():
 	actionnode = $"../../../../Action Node"
 
 func _fireball():
-	totaldmg = basedamage * ((GlobalSignals.buff * 0.5) + 1)
+	totaldmg = basedamage * ((GlobalStats.stats.buff * 0.5) + 1)
 	GlobalSignals.enemy._takedamage(totaldmg)
 	abilitytext._on_ability("Fireball!\n" + str(totaldmg) + " Dmg")

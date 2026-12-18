@@ -3,7 +3,7 @@ var target_pos : Vector2
 var target: Vector2
 var duration = 20
 @export var speed : float #300 = Medium/slow
-@export var toughness : int
+@export var toughness : int = 1
 var locked_on  = false
 
 func _process(delta):

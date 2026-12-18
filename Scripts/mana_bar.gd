@@ -12,6 +12,6 @@ func _on_character_manachanged(currentmana: float, maxmana: float) -> void:
 	manatext.text = str("Mana: ", str(int(currentmana)) + "/" + str(int(maxmana)))
 
 func _ready():
-	max_value = GlobalSignals.maxmana
-	value = GlobalSignals.mana
+	max_value = GlobalStats.stats.maxmana
+	value = GlobalStats.stats.mana
 	manatext.text = str("Mana: ", str(int(value)) + "/" + str(int(max_value)))

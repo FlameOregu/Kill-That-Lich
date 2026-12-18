@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://d3ijslh0sfy3w" path="res://Scripts/continue_button.gd" id="3_xejl3"]
 [ext_resource type="Script" uid="uid://ije1a2y7rf6a" path="res://Scripts/quit_button.gd" id="4_65qoq"]
 [ext_resource type="FontFile" uid="uid://cqt8m8iyjqsd8" path="res://Assets/videotype.otf" id="5_tcnkp"]
-[ext_resource type="AudioStream" uid="uid://dbpe1jukvatih" path="res://Assets/SFX/beep.mp3" id="7_xejl3"]
+[ext_resource type="AudioStream" uid="uid://cmsi20hqlbena" path="res://Assets/SFX/beep 3.ogg" id="7_xejl3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rw0p4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -81,7 +81,7 @@ position = Vector2(578, 738)
 stream = ExtResource("7_xejl3")
 volume_db = -17.971
 
+[connection signal="button_down" from="Continue Button" to="Continue Button" method="_on_button_down"]
 [connection signal="focus_entered" from="Continue Button" to="Continue Button" method="_on_focus_entered"]
-[connection signal="focus_exited" from="Continue Button" to="Continue Button" method="_on_focus_exited"]
+[connection signal="button_down" from="Quit Button" to="Quit Button" method="_on_button_down"]
 [connection signal="focus_entered" from="Quit Button" to="Quit Button" method="_on_focus_entered"]
-[connection signal="focus_exited" from="Quit Button" to="Quit Button" method="_on_focus_exited"]

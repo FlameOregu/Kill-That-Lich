@@ -9,7 +9,6 @@ size = Vector2(34.099228, 13.5)
 [node name="Bullet" type="Node2D" unique_id=659144280]
 script = ExtResource("1_hx1j4")
 speed = 300.0
-toughness = 1
 
 [node name="boolet sprite" type="Sprite2D" parent="." unique_id=204189207]
 position = Vector2(18, 8.375002)

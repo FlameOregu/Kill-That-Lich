@@ -62,12 +62,12 @@ func _on_cancel(button) -> void:
 
 func _on_select_magic() -> void:
 	button = "magic"
-	for i in GlobalSignals.equipped_magics:
+	for i in GlobalStats.stats.equipped_magics:
 		var scene = load(i).instantiate()
 		skillcont.add_child(scene)
 		actions.append(scene)
 	_showskills()
-	if GlobalSignals.equipped_magics.is_empty():
+	if GlobalStats.stats.equipped_magics.is_empty():
 		pass
 	else:
 		for i in range(len(actions)): #sets the button navigation for the skills
@@ -84,7 +84,7 @@ func _on_select_magic() -> void:
 
 func _on_select_pose() -> void:
 	button = "pose"
-	for i in GlobalSignals.equipped_poses:
+	for i in GlobalStats.stats.equipped_poses:
 		var scene = load(i).instantiate()
 		skillcont.add_child(scene)
 		actions.append(scene)

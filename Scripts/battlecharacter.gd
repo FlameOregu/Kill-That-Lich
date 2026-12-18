@@ -8,8 +8,8 @@ var maxmana
 var currentmana
 var currenthealth
 var toughness : int
-var toughnessMult : int
-var base_action_points = GlobalSignals.base_action_points
+var toughnessMult : float
+var base_action_points = GlobalStats.stats.base_action_points
 var action_points = base_action_points
 var invincible = false
 var infight : bool
@@ -24,11 +24,11 @@ signal hurt #currently, just sends out hurt sound signal
 func _enter_tree() -> void:
 	GlobalSignals.character = self
 	_on_ap_change(0) #updates the text of the action points
-	maxhealth = GlobalSignals.maxsanity
-	maxmana = GlobalSignals.maxmana
-	currenthealth = GlobalSignals.sanity
-	currentmana = GlobalSignals.mana
-	toughness = GlobalSignals.toughness
+	maxhealth = GlobalStats.stats.maxsanity
+	maxmana = GlobalStats.stats.maxmana
+	currenthealth = GlobalStats.stats.sanity
+	currentmana = GlobalStats.stats.mana
+	toughness = GlobalStats.stats.toughness
 
 func _process(_delta):
 	direction = Input.get_vector("left","right","up","down")
@@ -47,30 +47,25 @@ func _on_hurtbox_area_entered(area):
 		$Parrying.parrycd = false
 		parry.emit()
 	if area.name == "hitbox" and invincible == false:
-		var bulletToughness = _request_toughness(area.get_parent())
-		toughnessMult = _toughness_calc(bulletToughness)
+		var bulletToughness = request_toughness(area.get_parent())
+		toughnessMult = toughness_calc(bulletToughness)
 		_gethurt()
 
-func _request_toughness(bullet:Node2D) -> int:
+func request_toughness(bullet:Node2D) -> int:
 	var bulletToughness = bullet.toughness
 	return bulletToughness
-		
-func _toughness_calc(bulletToughness:int) -> int:
+
+func toughness_calc(bulletToughness:int) -> float:
 	var toughnessDifference: float = toughness - bulletToughness
-	var toughnessMultiplier
-	if toughnessDifference >= 0:
-		toughnessMultiplier = toughnessDifference * 2
-		toughnessMultiplier = floorf(toughnessMultiplier) as int
-	else:
-		toughnessDifference *= -1 
-		toughnessMultiplier = toughnessDifference / 2
-		toughnessMultiplier = 1 / toughnessMultiplier
-		toughnessMultiplier = floorf(toughnessMultiplier) as int
-	print("toughnessMult: ",toughnessMultiplier)
+	var toughnessMultiplier : float
+	toughnessDifference *= -1
+	toughnessMultiplier = 2**toughnessDifference
 	return toughnessMultiplier
 	
+
 func _gethurt():
-	_on_healthchange(10)
+	var damage = floor(10 * toughnessMult)
+	_on_healthchange(damage)
 	if currenthealth <= 0:
 		_deathscreen()
 	else:
@@ -80,7 +75,6 @@ func _gethurt():
 		await get_tree().create_timer(0.55).timeout
 		invincible = false
 		$"Character Sprite".self_modulate.a = 255
-	
 
 	
 func _on_endfight() -> void:

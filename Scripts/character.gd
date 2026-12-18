@@ -13,7 +13,7 @@ signal on_character_moving(is_moving:bool)
 func _ready():
 	DialogueManager.dialogue_ended.connect(_on_dialogue_end)
 	if GlobalSignals.continued == true or GlobalSignals.battle == true:
-		position = GlobalSignals.char_pos
+		position = GlobalStats.stats.char_pos
 		GlobalSignals.continued = false
 		GlobalSignals.battle = false
 	GlobalSignals.closemenu.connect(_closemenu)

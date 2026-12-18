@@ -1,5 +1,5 @@
 extends Node2D
-@export var toughness : int
+@export var toughness : int = 1
 var speed = 120
 var angle = 180
 var wave_speed_mult = 1.0
@@ -8,7 +8,6 @@ var wave_length_seconds = 2.0
 var velocity: Vector2 
 var bullet_position: Vector2 
 var time_flying = 0
-var toughness : int = 1 
 var duration = 5
 
 func _ready():
